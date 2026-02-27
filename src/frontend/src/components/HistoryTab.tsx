@@ -1,34 +1,35 @@
-import { Clock, MapPin, Trash2, Loader2, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ArrowRight, Clock, Loader2, MapPin, Trash2 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import { toast } from "sonner";
-import { motion, AnimatePresence } from "motion/react";
-import { useGetTripHistory, useClearTripHistory } from "../hooks/useQueries";
 import type { Trip } from "../backend.d";
+import { useClearTripHistory, useGetTripHistory } from "../hooks/useQueries";
 
-const modeConfig: Record<string, { label: string; color: string; bg: string }> = {
-  Walking: {
-    label: "Walking",
-    color: "text-[oklch(0.35_0.12_145)]",
-    bg: "bg-[oklch(0.92_0.06_145)]",
-  },
-  Bus: {
-    label: "Bus",
-    color: "text-[oklch(0.35_0.12_240)]",
-    bg: "bg-[oklch(0.92_0.06_240)]",
-  },
-  Auto: {
-    label: "Auto",
-    color: "text-[oklch(0.38_0.14_60)]",
-    bg: "bg-[oklch(0.94_0.08_60)]",
-  },
-};
+const modeConfig: Record<string, { label: string; color: string; bg: string }> =
+  {
+    Walking: {
+      label: "Walking",
+      color: "text-[oklch(0.35_0.12_145)]",
+      bg: "bg-[oklch(0.92_0.06_145)]",
+    },
+    Bus: {
+      label: "Bus",
+      color: "text-[oklch(0.35_0.12_240)]",
+      bg: "bg-[oklch(0.92_0.06_240)]",
+    },
+    Auto: {
+      label: "Auto",
+      color: "text-[oklch(0.38_0.14_60)]",
+      bg: "bg-[oklch(0.94_0.08_60)]",
+    },
+  };
 
 function formatDate(nanos: bigint): string {
   const ms = Number(nanos / 1_000_000n);
   const d = new Date(ms);
-  if (isNaN(d.getTime())) return "Unknown date";
+  if (Number.isNaN(d.getTime())) return "Unknown date";
   return d.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -106,9 +107,13 @@ export default function HistoryTab() {
             <Clock size={16} className="text-primary" strokeWidth={2.5} />
           </div>
           <div>
-            <h2 className="font-display text-lg font-bold text-foreground">Trip History</h2>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              Trip History
+            </h2>
             <p className="text-xs text-muted-foreground">
-              {isLoading ? "Loading..." : `${trips?.length || 0} trips recorded`}
+              {isLoading
+                ? "Loading..."
+                : `${trips?.length || 0} trips recorded`}
             </p>
           </div>
         </div>
@@ -125,7 +130,9 @@ export default function HistoryTab() {
         ) : isError ? (
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
             <MapPin size={40} className="text-muted-foreground/40" />
-            <p className="text-sm text-muted-foreground">Failed to load history</p>
+            <p className="text-sm text-muted-foreground">
+              Failed to load history
+            </p>
           </div>
         ) : !trips || trips.length === 0 ? (
           <motion.div
@@ -137,7 +144,9 @@ export default function HistoryTab() {
               <Clock size={28} className="text-primary/60" />
             </div>
             <div>
-              <p className="font-display font-semibold text-foreground">No trips yet</p>
+              <p className="font-display font-semibold text-foreground">
+                No trips yet
+              </p>
               <p className="mt-1 text-sm text-muted-foreground">
                 Plan your first route from the Home tab!
               </p>
@@ -147,7 +156,11 @@ export default function HistoryTab() {
           <AnimatePresence>
             <div className="space-y-2.5">
               {trips.map((trip, i) => (
-                <TripCard key={`${trip.timestampNanos}`} trip={trip} index={i} />
+                <TripCard
+                  key={`${trip.timestampNanos}`}
+                  trip={trip}
+                  index={i}
+                />
               ))}
             </div>
           </AnimatePresence>

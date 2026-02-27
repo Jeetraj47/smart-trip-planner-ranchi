@@ -1,6 +1,6 @@
-import { MapPin, Clock, Car, Compass, User } from "lucide-react";
+import { Car, Clock, Compass, MapPin, User } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import type { TabId } from "../App";
-import { motion, AnimatePresence } from "motion/react";
 
 interface BottomNavProps {
   activeTab: TabId;
@@ -54,11 +54,7 @@ export default function BottomNav({ activeTab, setActiveTab }: BottomNavProps) {
             >
               <Icon
                 size={22}
-                className={
-                  isActive
-                    ? "text-primary"
-                    : "text-muted-foreground"
-                }
+                className={isActive ? "text-primary" : "text-muted-foreground"}
                 strokeWidth={isActive ? 2.5 : 1.8}
               />
             </motion.div>

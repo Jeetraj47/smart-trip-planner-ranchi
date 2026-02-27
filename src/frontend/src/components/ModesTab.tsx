@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { Footprints, Bus, Car, MapPin, Loader2, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Bus, Car, Check, Footprints, Loader2, MapPin } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
 import { toast } from "sonner";
-import { motion, AnimatePresence } from "motion/react";
 import type { RouteInfo, TabId } from "../App";
 import { useAddTrip } from "../hooks/useQueries";
 
@@ -100,7 +100,9 @@ function MetricBadge({
 }) {
   return (
     <div className="flex flex-col items-center gap-0.5">
-      <span className={`rounded-lg px-2.5 py-1 font-numeric text-sm font-bold ${badgeClass}`}>
+      <span
+        className={`rounded-lg px-2.5 py-1 font-numeric text-sm font-bold ${badgeClass}`}
+      >
         {value}
       </span>
       <span className="text-[10px] text-muted-foreground">{label}</span>
@@ -108,7 +110,10 @@ function MetricBadge({
   );
 }
 
-export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) {
+export default function ModesTab({
+  currentRoute,
+  setActiveTab,
+}: ModesTabProps) {
   const [selectedMode, setSelectedMode] = useState<string | null>(null);
   const addTrip = useAddTrip();
 
@@ -121,7 +126,9 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
         distanceInKm: currentRoute.distanceKm,
         travelMode: selectedMode,
       });
-      toast.success(`Trip saved! ${currentRoute.origin} → ${currentRoute.destination}`);
+      toast.success(
+        `Trip saved! ${currentRoute.origin} → ${currentRoute.destination}`,
+      );
       setSelectedMode(null);
     } catch {
       toast.error("Failed to save trip");
@@ -140,7 +147,9 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
             <MapPin size={28} className="text-primary/60" />
           </div>
           <div>
-            <p className="font-display text-lg font-bold text-foreground">No route planned</p>
+            <p className="font-display text-lg font-bold text-foreground">
+              No route planned
+            </p>
             <p className="mt-1 text-sm text-muted-foreground">
               Plan a route on the Home tab to compare travel modes
             </p>
@@ -158,7 +167,9 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
     );
   }
 
-  const maxCo2 = Math.max(...modes.map((m) => m.co2PerKm * currentRoute.distanceKm));
+  const maxCo2 = Math.max(
+    ...modes.map((m) => m.co2PerKm * currentRoute.distanceKm),
+  );
 
   return (
     <div className="flex h-full flex-col overflow-hidden">
@@ -169,7 +180,9 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
             <Car size={16} className="text-primary" strokeWidth={2.5} />
           </div>
           <div className="min-w-0">
-            <h2 className="font-display text-lg font-bold text-foreground">Travel Modes</h2>
+            <h2 className="font-display text-lg font-bold text-foreground">
+              Travel Modes
+            </h2>
             <p className="truncate text-xs text-muted-foreground">
               {currentRoute.origin} → {currentRoute.destination} ·{" "}
               <span className="font-numeric font-semibold text-primary">
@@ -183,7 +196,10 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
       {/* Mode Cards */}
       <div className="flex-1 overflow-y-auto space-y-3 p-4 pb-2">
         {modes.map((mode, idx) => {
-          const { timeMin, cost, co2 } = calculateMetrics(mode, currentRoute.distanceKm);
+          const { timeMin, cost, co2 } = calculateMetrics(
+            mode,
+            currentRoute.distanceKm,
+          );
           const isSelected = selectedMode === mode.id;
           const ModeIcon = mode.icon;
           const co2Pct = maxCo2 > 0 ? (co2 / maxCo2) * 100 : 0;
@@ -209,7 +225,11 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
                   <div
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${mode.iconBgClass}`}
                   >
-                    <ModeIcon size={22} className={mode.themeClass} strokeWidth={2} />
+                    <ModeIcon
+                      size={22}
+                      className={mode.themeClass}
+                      strokeWidth={2}
+                    />
                   </div>
 
                   {/* Content */}
@@ -219,7 +239,9 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
                         <span className="font-display text-sm font-bold text-foreground">
                           {mode.label}
                         </span>
-                        <p className="text-[11px] text-muted-foreground">{mode.description}</p>
+                        <p className="text-[11px] text-muted-foreground">
+                          {mode.description}
+                        </p>
                       </div>
                       {isSelected && (
                         <motion.div
@@ -227,7 +249,11 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
                           animate={{ scale: 1 }}
                           className={`flex h-6 w-6 items-center justify-center rounded-full ${mode.iconBgClass}`}
                         >
-                          <Check size={13} className={mode.themeClass} strokeWidth={2.5} />
+                          <Check
+                            size={13}
+                            className={mode.themeClass}
+                            strokeWidth={2.5}
+                          />
                         </motion.div>
                       )}
                     </div>
@@ -259,7 +285,11 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${co2Pct}%` }}
-                          transition={{ delay: idx * 0.1 + 0.2, duration: 0.5, ease: "easeOut" }}
+                          transition={{
+                            delay: idx * 0.1 + 0.2,
+                            duration: 0.5,
+                            ease: "easeOut",
+                          }}
                           className={`h-full rounded-full ${
                             mode.id === "Walking"
                               ? "bg-[oklch(0.48_0.14_145)]"
@@ -296,12 +326,21 @@ export default function ModesTab({ currentRoute, setActiveTab }: ModesTabProps) 
               const pct = maxCo2 > 0 ? (co2 / maxCo2) * 100 : 0;
               return (
                 <div key={mode.id} className="flex items-center gap-2">
-                  <span className="w-20 text-xs font-medium text-foreground">{mode.label}</span>
-                  <div className="flex-1 overflow-hidden rounded-full bg-border" style={{ height: 8 }}>
+                  <span className="w-20 text-xs font-medium text-foreground">
+                    {mode.label}
+                  </span>
+                  <div
+                    className="flex-1 overflow-hidden rounded-full bg-border"
+                    style={{ height: 8 }}
+                  >
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${pct}%` }}
-                      transition={{ delay: 0.5, duration: 0.6, ease: "easeOut" }}
+                      transition={{
+                        delay: 0.5,
+                        duration: 0.6,
+                        ease: "easeOut",
+                      }}
                       className={`h-full rounded-full ${
                         mode.id === "Walking"
                           ? "bg-[oklch(0.48_0.14_145)]"

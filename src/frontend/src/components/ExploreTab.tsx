@@ -62,7 +62,8 @@ const categoryColors: Record<string, string> = {
 };
 
 function PlaceCard({ place, index }: { place: Place; index: number }) {
-  const categoryStyle = categoryColors[place.category] || "bg-muted text-muted-foreground";
+  const categoryStyle =
+    categoryColors[place.category] || "bg-muted text-muted-foreground";
 
   return (
     <motion.article
@@ -92,7 +93,9 @@ function PlaceCard({ place, index }: { place: Place; index: number }) {
         {/* Distance badge */}
         <div className="absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/50 px-2 py-0.5 backdrop-blur-sm">
           <MapPin size={9} className="text-white" />
-          <span className="font-numeric text-[10px] font-bold text-white">{place.distance}</span>
+          <span className="font-numeric text-[10px] font-bold text-white">
+            {place.distance}
+          </span>
         </div>
       </div>
 
@@ -121,7 +124,9 @@ export default function ExploreTab() {
             <h2 className="font-display text-lg font-bold text-foreground">
               Things to Explore
             </h2>
-            <p className="text-xs text-muted-foreground">Famous places in Ranchi</p>
+            <p className="text-xs text-muted-foreground">
+              Famous places in Ranchi
+            </p>
           </div>
         </div>
       </div>

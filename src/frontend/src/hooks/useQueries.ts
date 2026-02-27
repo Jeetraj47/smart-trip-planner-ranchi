@@ -1,6 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Profile, Trip } from "../backend.d";
 import { useActor } from "./useActor";
-import type { Trip, Profile } from "../backend.d";
 
 export function useGetTripHistory() {
   const { actor, isFetching } = useActor();

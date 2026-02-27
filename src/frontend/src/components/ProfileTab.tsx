@@ -1,14 +1,27 @@
-import { useState, useEffect } from "react";
-import { User, Edit2, Check, X, MapPin, Loader2, LogIn, LogOut } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { toast } from "sonner";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Check,
+  Edit2,
+  Loader2,
+  LogIn,
+  LogOut,
+  MapPin,
+  User,
+  X,
+} from "lucide-react";
 import { motion } from "motion/react";
-import { useGetProfile, useGetTripHistory, useUpdateProfile } from "../hooks/useQueries";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 import { useInternetIdentity } from "../hooks/useInternetIdentity";
+import {
+  useGetProfile,
+  useGetTripHistory,
+  useUpdateProfile,
+} from "../hooks/useQueries";
 
 function getInitials(name: string): string {
   if (!name.trim()) return "?";
@@ -24,7 +37,8 @@ export default function ProfileTab() {
   const { data: profile, isLoading: profileLoading } = useGetProfile();
   const { data: trips } = useGetTripHistory();
   const updateProfile = useUpdateProfile();
-  const { login, clear, loginStatus, identity, isInitializing } = useInternetIdentity();
+  const { login, clear, loginStatus, identity, isInitializing } =
+    useInternetIdentity();
 
   const [isEditing, setIsEditing] = useState(false);
   const [nameInput, setNameInput] = useState("");
@@ -65,7 +79,7 @@ export default function ProfileTab() {
           acc[t.travelMode] = (acc[t.travelMode] || 0) + 1;
           return acc;
         },
-        {} as Record<string, number>
+        {} as Record<string, number>,
       )
     : {};
 
@@ -79,7 +93,9 @@ export default function ProfileTab() {
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary/10">
             <User size={16} className="text-primary" strokeWidth={2.5} />
           </div>
-          <h2 className="font-display text-lg font-bold text-foreground">Profile</h2>
+          <h2 className="font-display text-lg font-bold text-foreground">
+            Profile
+          </h2>
         </div>
       </div>
 
@@ -197,20 +213,28 @@ export default function ProfileTab() {
 
           <div className="grid grid-cols-3 gap-3">
             <div className="flex flex-col items-center gap-1 rounded-xl bg-primary/8 px-2 py-3">
-              <span className="font-numeric text-2xl font-bold text-primary">{tripCount}</span>
-              <span className="text-center text-[10px] text-muted-foreground">Total Trips</span>
+              <span className="font-numeric text-2xl font-bold text-primary">
+                {tripCount}
+              </span>
+              <span className="text-center text-[10px] text-muted-foreground">
+                Total Trips
+              </span>
             </div>
             <div className="flex flex-col items-center gap-1 rounded-xl bg-[oklch(0.92_0.06_145)] px-2 py-3">
               <span className="font-numeric text-2xl font-bold text-[oklch(0.38_0.12_145)]">
-                {modeStats["Walking"] || 0}
+                {modeStats.Walking || 0}
               </span>
-              <span className="text-center text-[10px] text-muted-foreground">On Foot</span>
+              <span className="text-center text-[10px] text-muted-foreground">
+                On Foot
+              </span>
             </div>
             <div className="flex flex-col items-center gap-1 rounded-xl bg-[oklch(0.92_0.06_240)] px-2 py-3">
               <span className="font-numeric text-2xl font-bold text-[oklch(0.38_0.12_240)]">
-                {modeStats["Bus"] || 0}
+                {modeStats.Bus || 0}
               </span>
-              <span className="text-center text-[10px] text-muted-foreground">By Bus</span>
+              <span className="text-center text-[10px] text-muted-foreground">
+                By Bus
+              </span>
             </div>
           </div>
         </motion.div>
@@ -234,8 +258,12 @@ export default function ProfileTab() {
                   <User size={14} className="text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs font-semibold text-foreground">Logged in</p>
-                  <p className="text-[10px] text-muted-foreground">Internet Identity</p>
+                  <p className="text-xs font-semibold text-foreground">
+                    Logged in
+                  </p>
+                  <p className="text-[10px] text-muted-foreground">
+                    Internet Identity
+                  </p>
                 </div>
               </div>
               <Button
@@ -298,7 +326,7 @@ export default function ProfileTab() {
           © {new Date().getFullYear()}. Built with love using{" "}
           <a
             href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(
-              window.location.hostname
+              window.location.hostname,
             )}`}
             target="_blank"
             rel="noopener noreferrer"
