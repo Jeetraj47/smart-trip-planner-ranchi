@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Figtree - Body font */
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bricolage Grotesque - Display font */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Outfit - Accent / numeric font */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Nature-inspired palette: deep forest green + saffron accent + warm earth */
+    --background: 0.97 0.008 95;
+    --foreground: 0.18 0.025 240;
+
+    --card: 0.99 0.004 95;
+    --card-foreground: 0.18 0.025 240;
+
+    --popover: 0.99 0.004 95;
+    --popover-foreground: 0.18 0.025 240;
+
+    /* Primary: deep forest green */
+    --primary: 0.38 0.12 145;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.92 0.03 145;
+    --secondary-foreground: 0.28 0.08 145;
+
+    --muted: 0.93 0.012 95;
+    --muted-foreground: 0.48 0.02 240;
+
+    /* Accent: warm saffron/amber */
+    --accent: 0.82 0.15 65;
+    --accent-foreground: 0.15 0.04 30;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+
+    --border: 0.88 0.015 145;
+    --input: 0.88 0.015 145;
+    --ring: 0.38 0.12 145;
+
+    /* Custom semantic tokens */
+    --surface: 0.95 0.01 95;
+    --surface-foreground: 0.22 0.025 240;
+
+    /* Mode colors */
+    --walk-color: 0.48 0.14 145;
+    --bus-color: 0.45 0.14 240;
+    --auto-color: 0.58 0.18 60;
+
+    /* Map overlay */
+    --overlay: 0.15 0.02 240;
+
+    --chart-1: 0.48 0.14 145;
+    --chart-2: 0.45 0.14 240;
+    --chart-3: 0.58 0.18 60;
+    --chart-4: 0.62 0.22 25;
+    --chart-5: 0.72 0.16 95;
+
+    --sidebar: 0.99 0.004 95;
+    --sidebar-foreground: 0.18 0.025 240;
+    --sidebar-primary: 0.38 0.12 145;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.03 145;
+    --sidebar-accent-foreground: 0.28 0.08 145;
+    --sidebar-border: 0.88 0.015 145;
+    --sidebar-ring: 0.38 0.12 145;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Mobile-first app shell */
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: oklch(0.92 0.015 145);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-numeric {
+    font-family: "Outfit", sans-serif;
+  }
+
+  .glass-card {
+    background: oklch(0.99 0.004 95 / 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-card-dark {
+    background: oklch(0.15 0.02 240 / 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Scrollbar hidden but scrollable */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Safe area */
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
